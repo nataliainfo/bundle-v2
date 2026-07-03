@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" overflow="hidden">
+  <defs>
+    <linearGradient id="g1" x1="-2.75" y1="-1.75" x2="10" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#825DCB"/>
+      <stop offset="0.546" stop-color="#E663C9"/>
+      <stop offset="1" stop-color="#FF756B"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="10" y1="-0.5" x2="3.5" y2="7.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D66D0"/>
+      <stop offset="1" stop-color="#E663C9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="5.6" y1="1" x2="5.6" y2="8.2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#FEC5FF"/>
+    </linearGradient>
+    <linearGradient id="g4" x1="6.51" y1="3.04" x2="-0.29" y2="3.18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#FEC5FF"/>
+    </linearGradient>
+    <clipPath id="c"><rect width="12" height="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <circle cx="6" cy="6" r="5.5" fill="url(#g1)"/>
+    <circle cx="6" cy="6" r="5.5" fill="url(#g2)" fill-opacity="0.5"/>
+    <g transform="translate(0.4,1.4)">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M7.39958 3.17799C7.23618 3.09629 7.1037 2.9638 7.022 2.80041L6.22145 1.46671C5.91031 0.844429 5.26616 0.844429 4.95501 1.46671L4.17799 2.80041C4.09629 2.9638 3.9638 3.09629 3.80041 3.17799L2.46671 3.95501C1.84443 4.26616 1.84443 4.91031 2.46671 5.22145L3.80041 6.022C3.9638 6.1037 4.09629 6.23618 4.17799 6.39958L4.95501 7.73328C5.26616 8.35556 5.91031 8.35556 6.22145 7.73328L7.022 6.39958C7.1037 6.23618 7.23618 6.1037 7.39958 6.022L8.73328 5.22145C9.35556 4.91031 9.35556 4.26616 8.73328 3.95501L7.39958 3.17799Z" fill="url(#g3)"/>
+    </g>
+    <g transform="translate(6,6) rotate(45) translate(-3.182,-3.182)">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M4.7726 1.92509C4.62818 1.85288 4.51108 1.73578 4.43887 1.59136L3.73128 0.41252C3.45626 -0.137507 2.88691 -0.137507 2.61189 0.41252L1.92509 1.59136C1.85288 1.73578 1.73578 1.85288 1.59136 1.92509L0.412519 2.61189C-0.137507 2.88691 -0.137506 3.45626 0.41252 3.73128L1.59136 4.43887C1.73578 4.51108 1.85288 4.62818 1.92509 4.77261L2.61189 5.95144C2.88691 6.50147 3.45626 6.50147 3.73128 5.95144L4.43887 4.7726C4.51108 4.62818 4.62818 4.51108 4.77261 4.43887L5.95144 3.73128C6.50147 3.45626 6.50147 2.88691 5.95144 2.61189L4.7726 1.92509Z" fill="url(#g4)"/>
+    </g>
+  </g>
+</svg>
