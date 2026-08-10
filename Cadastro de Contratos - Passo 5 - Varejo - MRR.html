@@ -69,10 +69,14 @@
     .summary-row { display: flex; align-items: baseline; gap: 8px; }
     .summary-label { font-size: 12px; color: #959595; min-width: 140px; flex-shrink: 0; }
     .summary-value { font-size: 13px; font-weight: 600; color: #323232; }
-    .summary-tag { display: inline-flex; align-items: center; background: #EEF4FF; border-radius: 100px; padding: 2px 10px; font-size: 12px; font-weight: 600; color: #378EF0; }
-    .summary-tag--green { background: #E6F7F2; color: #33AB84; }
+    .summary-tag { display: inline-flex; align-items: center; background: #F7F7F7; border-radius: 100px; padding: 2px 10px; font-size: 12px; font-weight: 600; color: #747474; }
+    .summary-tag--green { background: #F0F0F0; color: #747474; }
     .ia-badge { display: inline-flex; align-items: center; gap: 4px; background: #FDE3F7; border-radius: 100px; padding: 2px 8px; font-size: 12px; font-weight: 600; color: #E663C9; margin-left: 6px; white-space: nowrap; line-height: 18px; }
     .adicional-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .summary-row--wrap { align-items: flex-start; }
+    .module-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+    .module-badge { display: inline-flex; align-items: center; background: #F0F0F0; color: #747474; border-radius: 100px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .product-chip { display: inline-flex; align-items: center; border-radius: 100px; background: #F7F7F7; font-size: 12px; white-space: nowrap; padding: 3px 10px; font-weight: 600; color: #747474; }
 
     /* MRR highlight box */
     .mrr-box { background: #F5F9FE; border: 1px solid #A5CCF8; border-radius: 8px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -216,9 +220,9 @@
               <div>
                 <span class="mrr-box__value">R$ 6.872,50</span><span class="mrr-box__period">/m&ecirc;s</span>
               </div>
-              <p class="mrr-box__note">Valor informativo. Atualizado pelo POODI.</p>
-              <a href="https://poodi.infoprice.co/" target="_blank" style="font-size:12px;color:#378EF0;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
-                Acessar POODI
+              <p class="mrr-box__note">Valor informativo. Atualizado pelo HubSpot.</p>
+              <a href="https://app.hubspot.com/" target="_blank" style="font-size:12px;color:#378EF0;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+                Acessar HubSpot
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" fill="#378EF0"/></svg>
               </a>
             </div>
@@ -243,17 +247,32 @@
                 <span class="summary-label">Organiza&ccedil;&atilde;o</span>
                 <span class="summary-value">InfoPrice Customer Success</span>
               </div>
-              <div class="summary-row">
-                <span class="summary-label">Respons&aacute;vel cliente</span>
-                <span class="summary-value">Jo&atilde;o Silva</span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-label">E-mail</span>
-                <span class="summary-value">joao.silva@naturaldaterra.com.br</span>
-              </div>
+
               <div class="summary-row">
                 <span class="summary-label">Respons&aacute;vel Infoprice</span>
-                <span class="summary-value">natalia.magnus@infoprice.co</span>
+                <span class="summary-value">Natalia Magnus · natalia.magnus@infoprice.co</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configurações de acesso -->
+          <div class="summary-card">
+            <div class="summary-card__header">
+              <span class="summary-card__title">Configura&ccedil;&otilde;es de acesso</span>
+              <button class="summary-card__edit">Editar</button>
+            </div>
+            <div class="summary-card__body">
+              <div class="summary-row summary-row--wrap">
+                <span class="summary-label">Dom&iacute;nios</span>
+                <span class="summary-value">infoprice.co, ext.infoprice.co, gmail.com</span>
+              </div>
+              <div class="summary-row summary-row--wrap">
+                <span class="summary-label">Administradores</span>
+                <span class="summary-value">infoprice.comercial@ext.infoprice.co, victor.neves@infoprice.co, amanda.queiroz@infoprice.co, vanessa.shigekiyo@infoprice.co, mariana.lacerda@infoprice.co</span>
+              </div>
+              <div class="summary-row summary-row--wrap">
+                <span class="summary-label">Usu&aacute;rios</span>
+                <span class="summary-value">carlos.souza@naturaldaterra.com.br</span>
               </div>
             </div>
           </div>
@@ -273,10 +292,6 @@
                 <span class="summary-label">Segmento</span>
                 <span class="summary-value">Varejo</span>
               </div>
-              <div class="summary-row">
-                <span class="summary-label">Usu&aacute;rios</span>
-                <span class="summary-value">Ilimitado</span>
-              </div>
             </div>
           </div>
 
@@ -287,25 +302,24 @@
               <button class="summary-card__edit">Editar</button>
             </div>
             <div class="summary-card__body">
-              <div class="summary-row">
+              <div class="summary-row summary-row--wrap">
                 <span class="summary-label">Pre&ccedil;o e concorr&ecirc;ncia</span>
-                <span class="summary-value"><span class="summary-tag summary-tag--green">Ativo</span></span>
+                <div class="module-badges">
+                  <span class="module-badge">Painel geral</span>
+                  <span class="module-badge">An&aacute;lise de cobertura</span>
+                </div>
               </div>
-              <div class="summary-row">
-                <span class="summary-label">Intelig&ecirc;ncia</span>
-                <span class="summary-value"><span class="summary-tag summary-tag--green">Ativo</span></span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-label">Precifica&ccedil;&atilde;o estrat&eacute;gica</span>
-                <span class="summary-value"><span class="summary-tag summary-tag--green">Ativo</span></span>
-              </div>
-              <div class="summary-row">
+              <div class="summary-row summary-row--wrap">
                 <span class="summary-label">Negocia&ccedil;&atilde;o</span>
-                <span class="summary-value"><span class="summary-tag summary-tag--green">Ativo</span></span>
+                <div class="module-badges">
+                  <span class="module-badge">M&oacute;dulo de negocia&ccedil;&atilde;o</span>
+                </div>
               </div>
-              <div class="summary-row">
-                <span class="summary-label">An&aacute;lises e relat&oacute;rios</span>
-                <span class="summary-value"><span class="summary-tag summary-tag--green">Ativo</span></span>
+              <div class="summary-row summary-row--wrap">
+                <span class="summary-label">Integra&ccedil;&atilde;o e utiliza&ccedil;&atilde;o</span>
+                <div class="module-badges">
+                  <span class="module-badge">Integra&ccedil;&atilde;o FTP (Infopanel)</span>
+                </div>
               </div>
             </div>
           </div>
@@ -320,7 +334,7 @@
               <div class="adicional-list">
                 <span class="summary-tag">Otimiza&ccedil;&atilde;o <span class="ia-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" style="flex-shrink:0;display:block;"><defs><linearGradient id="p5g1" x1="-2.75" y1="-1.75" x2="10" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#825DCB"/><stop offset="0.546" stop-color="#E663C9"/><stop offset="1" stop-color="#FF756B"/></linearGradient><linearGradient id="p5g2" x1="10" y1="-0.5" x2="3.5" y2="7.5" gradientUnits="userSpaceOnUse"><stop stop-color="#0D66D0"/><stop offset="1" stop-color="#E663C9" stop-opacity="0"/></linearGradient><linearGradient id="p5g3" x1="5.6" y1="1" x2="5.6" y2="8.2" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#FEC5FF"/></linearGradient><linearGradient id="p5g4" x1="6.51" y1="3.04" x2="-0.29" y2="3.18" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#FEC5FF"/></linearGradient><filter id="p5f1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="rgba(130,93,203,0.4)"/></filter><clipPath id="p5c1"><rect width="12" height="12"/></clipPath></defs><g clip-path="url(#p5c1)"><circle cx="6" cy="6" r="5.5" fill="url(#p5g1)"/><circle cx="6" cy="6" r="5.5" fill="url(#p5g2)" fill-opacity="0.5"/><g transform="translate(0.4,1.4)" filter="url(#p5f1)"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.39958 3.17799C7.23618 3.09629 7.1037 2.9638 7.022 2.80041L6.22145 1.46671C5.91031 0.844429 5.26616 0.844429 4.95501 1.46671L4.17799 2.80041C4.09629 2.9638 3.9638 3.09629 3.80041 3.17799L2.46671 3.95501C1.84443 4.26616 1.84443 4.91031 2.46671 5.22145L3.80041 6.022C3.9638 6.1037 4.09629 6.23618 4.17799 6.39958L4.95501 7.73328C5.26616 8.35556 5.91031 8.35556 6.22145 7.73328L7.022 6.39958C7.1037 6.23618 7.23618 6.1037 7.39958 6.022L8.73328 5.22145C9.35556 4.91031 9.35556 4.26616 8.73328 3.95501L7.39958 3.17799Z" fill="url(#p5g3)"/></g><g transform="translate(6,6) rotate(45) translate(-3.182,-3.182)"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.7726 1.92509C4.62818 1.85288 4.51108 1.73578 4.43887 1.59136L3.73128 0.41252C3.45626 -0.137507 2.88691 -0.137507 2.61189 0.41252L1.92509 1.59136C1.85288 1.73578 1.73578 1.85288 1.59136 1.92509L0.412519 2.61189C-0.137507 2.88691 -0.137506 3.45626 0.41252 3.73128L1.59136 4.43887C1.73578 4.51108 1.85288 4.62818 1.92509 4.77261L2.61189 5.95144C2.88691 6.50147 3.45626 6.50147 3.73128 5.95144L4.43887 4.7726C4.51108 4.62818 4.62818 4.51108 4.77261 4.43887L5.95144 3.73128C6.50147 3.45626 6.50147 2.88691 5.95144 2.61189L4.7726 1.92509Z" fill="url(#p5g4)"/></g></g></svg>IA</span></span>
                 <span class="summary-tag">Simula&ccedil;&atilde;o de estrat&eacute;gia <span class="ia-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" style="flex-shrink:0;display:block;"><defs><linearGradient id="p5bg1" x1="-2.75" y1="-1.75" x2="10" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#825DCB"/><stop offset="0.546" stop-color="#E663C9"/><stop offset="1" stop-color="#FF756B"/></linearGradient><linearGradient id="p5bg2" x1="10" y1="-0.5" x2="3.5" y2="7.5" gradientUnits="userSpaceOnUse"><stop stop-color="#0D66D0"/><stop offset="1" stop-color="#E663C9" stop-opacity="0"/></linearGradient><linearGradient id="p5bg3" x1="5.6" y1="1" x2="5.6" y2="8.2" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#FEC5FF"/></linearGradient><linearGradient id="p5bg4" x1="6.51" y1="3.04" x2="-0.29" y2="3.18" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#FEC5FF"/></linearGradient><filter id="p5bf1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="rgba(130,93,203,0.4)"/></filter><clipPath id="p5bc1"><rect width="12" height="12"/></clipPath></defs><g clip-path="url(#p5bc1)"><circle cx="6" cy="6" r="5.5" fill="url(#p5bg1)"/><circle cx="6" cy="6" r="5.5" fill="url(#p5bg2)" fill-opacity="0.5"/><g transform="translate(0.4,1.4)" filter="url(#p5bf1)"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.39958 3.17799C7.23618 3.09629 7.1037 2.9638 7.022 2.80041L6.22145 1.46671C5.91031 0.844429 5.26616 0.844429 4.95501 1.46671L4.17799 2.80041C4.09629 2.9638 3.9638 3.09629 3.80041 3.17799L2.46671 3.95501C1.84443 4.26616 1.84443 4.91031 2.46671 5.22145L3.80041 6.022C3.9638 6.1037 4.09629 6.23618 4.17799 6.39958L4.95501 7.73328C5.26616 8.35556 5.91031 8.35556 6.22145 7.73328L7.022 6.39958C7.1037 6.23618 7.23618 6.1037 7.39958 6.022L8.73328 5.22145C9.35556 4.91031 9.35556 4.26616 8.73328 3.95501L7.39958 3.17799Z" fill="url(#p5bg3)"/></g><g transform="translate(6,6) rotate(45) translate(-3.182,-3.182)"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.7726 1.92509C4.62818 1.85288 4.51108 1.73578 4.43887 1.59136L3.73128 0.41252C3.45626 -0.137507 2.88691 -0.137507 2.61189 0.41252L1.92509 1.59136C1.85288 1.73578 1.73578 1.85288 1.59136 1.92509L0.412519 2.61189C-0.137507 2.88691 -0.137506 3.45626 0.41252 3.73128L1.59136 4.43887C1.73578 4.51108 1.85288 4.62818 1.92509 4.77261L2.61189 5.95144C2.88691 6.50147 3.45626 6.50147 3.73128 5.95144L4.43887 4.7726C4.51108 4.62818 4.62818 4.51108 4.77261 4.43887L5.95144 3.73128C6.50147 3.45626 6.50147 2.88691 5.95144 2.61189L4.7726 1.92509Z" fill="url(#p5bg4)"/></g></g></svg>IA</span></span>
-                <span class="summary-tag">Fontes (digitais e SeFaz)</span>
+                <span class="product-chip">Pesquisa PDV (comodato e API)</span>
               </div>
             </div>
           </div>

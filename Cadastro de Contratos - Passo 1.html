@@ -249,6 +249,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      justify-content: space-between;
     }
 
     .section-badge {
@@ -267,6 +268,14 @@
 
     .section-title { font-size: 20px; font-weight: 600; color: #378EF0; line-height: 26px; }
     .section-subtitle { font-size: 12px; color: #959595; line-height: 18px; }
+    .status-toggle-box { display: flex; align-items: center; gap: 10px; background: #F7F7F7; border-radius: 8px; padding: 8px 14px; margin-left: auto; }
+    .status-toggle-label { font-size: 13px; font-weight: 400; color: #323232; }
+    .status-switch { position: relative; display: inline-block; width: 36px; height: 18px; flex-shrink: 0; }
+    .status-switch input { opacity: 0; width: 0; height: 0; }
+    .status-switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #BCBCBC; transition: .25s; border-radius: 18px; }
+    .status-switch .slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background: white; transition: .25s; border-radius: 50%; }
+    .status-switch input:checked + .slider { background: #33AB84; }
+    .status-switch input:checked + .slider:before { transform: translateX(18px); }
 
     /* Form groups */
     .form-block { display: flex; flex-direction: column; gap: 8px; }
@@ -343,6 +352,16 @@
     .form-select:invalid { color: #BCBCBC; }
     .form-select:invalid option { color: #323232; }
 
+    .form-select--disabled,
+    .form-select:disabled {
+      background: #F5F5F5;
+      color: #909090;
+      cursor: default;
+      pointer-events: none;
+      opacity: 1;
+    }
+    .form-select-wrap:has(.form-select--disabled) { background: none; }
+    .form-select-wrap:has(.form-select--disabled)::after { display: none; }
     .form-input--disabled {
       background: #EAEAEA;
       color: #959595;
@@ -402,6 +421,35 @@
       letter-spacing: 0.3px;
     }
     .btn-next:hover { background: #2576d9; }
+
+    /* Domains & Admins sections */
+    .list-section__box { background: #FAFAFA; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+    .list-section__input-row { display: flex; gap: 8px; align-items: center; }
+    .list-section__field-box { flex: 1; }
+    .list-section__input { width: 100%; height: 36px; border: 1px solid #EAEAEA; border-radius: 4px; padding: 0 10px; font-size: 14px; font-family: 'Open Sans', sans-serif; color: #323232; outline: none; background: white; }
+    .list-section__input::placeholder { color: #BCBCBC; }
+    .list-section__input:focus { border-color: #378EF0; }
+    .btn-add { background: #378EF0; color: white; border: none; font-size: 12px; font-weight: 700; font-family: 'Open Sans', sans-serif; text-transform: uppercase; padding: 8px 16px; border-radius: 4px; cursor: pointer; letter-spacing: 0.5px; white-space: nowrap; height: 36px; }
+    .btn-add:hover { background: #2576d9; }
+    .list-table { display: flex; flex-direction: column; background: white; border: 1px solid #EAEAEA; border-radius: 6px; overflow: hidden; }
+    .list-table__header { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid #EAEAEA; background: #FAFAFA; }
+    .list-table__col { font-size: 11px; font-weight: 700; color: #747474; text-transform: uppercase; letter-spacing: 0.04em; }
+    .list-table__col--grow { flex: 1; }
+    .list-table__row { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid #EAEAEA; gap: 8px; }
+    .list-table__row:last-child { border-bottom: none; }
+    .list-table__cell { font-size: 13px; color: #323232; }
+    .list-table__cell--grow { flex: 1; }
+    .btn-delete { background: #F0F0F0; border: none; cursor: pointer; padding: 5px; display: flex; align-items: center; justify-content: center; color: #909090; flex-shrink: 0; border-radius: 4px; }
+    .btn-delete:hover { background: #FFE9EA; color: #EC5B62; }
+    /* Confirm delete modal */
+    .modal-confirm { background: white; border-radius: 6px; width: 380px; box-shadow: 0px 9px 28px rgba(0,0,0,0.05), 0px 6px 16px rgba(0,0,0,0.08), 0px 3px 6px rgba(0,0,0,0.12); display: flex; flex-direction: column; }
+    .modal-confirm__header { display: flex; align-items: center; justify-content: space-between; padding: 20px 16px 20px 24px; border-bottom: 1px solid #EAEAEA; }
+    .modal-confirm__title { font-size: 15px; font-weight: 600; color: #323232; }
+    .modal-confirm__close { background: none; border: none; cursor: pointer; display: flex; align-items: center; color: #505050; padding: 0; }
+    .modal-confirm__body { padding: 20px 24px; font-size: 14px; color: #505050; line-height: 1.5; }
+    .modal-confirm__footer { border-top: 1px solid #EAEAEA; display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding: 16px 24px; }
+    .btn-confirm-delete { background: #EC5B62; border: none; border-radius: 4px; padding: 8px 16px; font-size: 12px; font-weight: 700; font-family: 'Open Sans', sans-serif; color: white; text-transform: uppercase; cursor: pointer; letter-spacing: 0.5px; }
+    .btn-confirm-delete:hover { background: #d44a50; }
   </style>
 </head>
 <body>
@@ -534,10 +582,19 @@
         <!-- Section header -->
         <div>
           <div class="section-header">
-            <div class="section-badge">1</div>
-            <div>
-              <p class="section-title">Cliente</p>
-              <p class="section-subtitle">Preencha com os dados do cliente</p>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="section-badge">1</div>
+              <div>
+                <p class="section-title">Cliente</p>
+                <p class="section-subtitle">Preencha com os dados do cliente</p>
+              </div>
+            </div>
+            <div class="status-toggle-box">
+              <label class="status-switch">
+                <input type="checkbox" id="statusToggle" checked onchange="updateStatusLabel()" />
+                <span class="slider"></span>
+              </label>
+              <span class="status-toggle-label" id="statusLabel">Contrato ativo</span>
             </div>
           </div>
         </div>
@@ -553,10 +610,9 @@
               </div>
               <div class="field-box">
                 <div class="form-select-wrap">
-                  <select class="form-select" required>
-                    <option value="" disabled selected hidden>Selecione um cliente</option>
-                    <option>Natural da Terra</option>
-                    <option>Cliente Exemplo</option>
+                  <select class="form-select form-select--disabled" disabled>
+                    <option>25372 - Natural da Terra</option>
+                    <option>18904 - Cliente Exemplo</option>
                   </select>
                 </div>
               </div>
@@ -567,36 +623,16 @@
               </div>
               <div class="field-box">
                 <div class="form-select-wrap">
-                  <select class="form-select" required>
-                    <option value="" disabled selected hidden>Selecione uma organização</option>
-                    <option>InfoPrice</option>
+                  <select class="form-select form-select--disabled" disabled>
+                    <option selected>InfoPrice</option>
                     <option>InfoPrice Customer Success</option>
                     <option>InfoPrice Produto</option>
-                    <option>'Nome do cliente'</option>
                   </select>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-col form-col--wide">
-              <div class="field-label-row">
-                <label class="field-label">Responsável Cliente</label>
-              </div>
-              <div class="field-box">
-                <input class="form-input" type="text" placeholder="Insira o nome do responsável" />
-              </div>
-            </div>
-            <div class="form-col form-col--flex">
-              <div class="field-label-row">
-                <label class="field-label">E-mail</label>
-              </div>
-              <div class="field-box">
-                <input class="form-input" type="email" placeholder="Insira o e-mail" />
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Sobre a Infoprice -->
@@ -609,11 +645,129 @@
             <div class="field-box">
               <div class="form-select-wrap">
                 <select class="form-select" required>
-                  <option value="" disabled selected hidden>Selecione um responsável</option>
-                  <option>natalia.magnus@infoprice.co</option>
+                  <option selected>Natalia Magnus · natalia.magnus@infoprice.co</option>
                 </select>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Domínios -->
+        <div class="form-block">
+          <p class="form-block__label">Domínios</p>
+          <div class="list-section__box">
+          <div class="list-section__input-row">
+            <div class="list-section__field-box">
+              <input class="list-section__input" type="text" placeholder="Adicione um domínio" id="domainInput" />
+            </div>
+            <button class="btn-add" onclick="addDomain()">Adicionar</button>
+          </div>
+          <div class="list-table" id="domainTable">
+            <div class="list-table__header">
+              <span class="list-table__col list-table__col--grow">Domínio</span>
+              <span style="width:28px;flex-shrink:0;"></span>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">infoprice.co</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">ext.infoprice.co</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">gmail.com</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Administradores -->
+        <div class="form-block">
+          <p class="form-block__label">Administradores</p>
+          <div class="list-section__box">
+          <div class="list-section__input-row">
+            <div class="list-section__field-box">
+              <input class="list-section__input" type="text" placeholder="Adicione um usuário" id="adminInput" />
+            </div>
+            <button class="btn-add" onclick="addAdmin()">Adicionar</button>
+          </div>
+          <div class="list-table" id="adminTable">
+            <div class="list-table__header">
+              <span class="list-table__col list-table__col--grow">Nome</span>
+              <span class="list-table__col list-table__col--grow">E-mail</span>
+              <span style="width:28px;flex-shrink:0;"></span>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">Base Infoprice Comercial</span>
+              <span class="list-table__cell list-table__cell--grow" style="color:#747474;">infoprice.comercial@ext.infoprice.co</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">Victor De Oliveira Neves</span>
+              <span class="list-table__cell list-table__cell--grow" style="color:#747474;">victor.neves@infoprice.co</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">Amanda Gabriela Marques De Queiroz</span>
+              <span class="list-table__cell list-table__cell--grow" style="color:#747474;">amanda.queiroz@infoprice.co</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">Vanessa Shigekiyo</span>
+              <span class="list-table__cell list-table__cell--grow" style="color:#747474;">Vanessa.shigekiyo@infoprice.co</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">Mariana Alves de Lacerda</span>
+              <span class="list-table__cell list-table__cell--grow" style="color:#747474;">mariana.lacerda@infoprice.co</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Usuários -->
+        <div class="form-block">
+          <p class="form-block__label">Usuários</p>
+          <div class="list-section__box">
+          <div class="list-section__input-row">
+            <div class="list-section__field-box">
+              <input class="list-section__input" type="text" placeholder="Adicione um usuário" id="userInput" />
+            </div>
+            <button class="btn-add" onclick="addUser()">Adicionar</button>
+          </div>
+          <div class="list-table" id="userTable">
+            <div class="list-table__header">
+              <span class="list-table__col list-table__col--grow">Nome</span>
+              <span class="list-table__col list-table__col--grow">E-mail</span>
+              <span style="width:28px;flex-shrink:0;"></span>
+            </div>
+            <div class="list-table__row">
+              <span class="list-table__cell list-table__cell--grow">Carlos Eduardo Souza</span>
+              <span class="list-table__cell list-table__cell--grow" style="color:#747474;">carlos.souza@naturaldaterra.com.br</span>
+              <button class="btn-delete" onclick="removeRow(this)" title="Remover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
           </div>
         </div>
 
@@ -632,6 +786,25 @@
       </section>
     </div>
   </div>
+
+<!-- Modal confirmar exclusão -->
+<div class="modal-overlay" id="modalConfirmDelete">
+  <div class="modal-confirm">
+    <div class="modal-confirm__header">
+      <p class="modal-confirm__title">Confirmar exclusão</p>
+      <button class="modal-confirm__close" onclick="cancelDelete()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#505050"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div class="modal-confirm__body" id="modalConfirmBody">
+      Tem certeza que deseja remover este item? Esta ação não pode ser desfeita.
+    </div>
+    <div class="modal-confirm__footer">
+      <button class="btn-modal-cancel" onclick="cancelDelete()">Cancelar</button>
+      <button class="btn-confirm-delete" onclick="confirmDelete()">Remover</button>
+    </div>
+  </div>
+</div>
 
 <!-- Modal trial -->
 <div class="modal-overlay" id="modalTrial">
@@ -797,5 +970,80 @@ function dpSelect(id, day) {
 document.addEventListener('click', function(e) {
   if (e.target.isConnected && !e.target.closest('.dp-wrap')) dpCloseAll();
 });
+
+function updateStatusLabel() {
+  var chk = document.getElementById('statusToggle');
+  document.getElementById('statusLabel').textContent = chk.checked ? 'Contrato ativo' : 'Contrato inativo';
+}
+
+var _rowToDelete = null;
+
+function removeRow(btn) {
+  _rowToDelete = btn.closest('.list-table__row');
+  var table = _rowToDelete.closest('.list-table');
+  var isDomain = table && table.id === 'domainTable';
+  var msg = isDomain
+    ? 'Tem certeza que deseja remover este domínio? Esta ação não pode ser desfeita.'
+    : 'Tem certeza que deseja remover este administrador? Esta ação não pode ser desfeita.';
+  document.getElementById('modalConfirmBody').textContent = msg;
+  document.getElementById('modalConfirmDelete').classList.add('open');
+}
+
+function confirmDelete() {
+  if (_rowToDelete) { _rowToDelete.remove(); _rowToDelete = null; }
+  document.getElementById('modalConfirmDelete').classList.remove('open');
+}
+
+function cancelDelete() {
+  _rowToDelete = null;
+  document.getElementById('modalConfirmDelete').classList.remove('open');
+}
+
+function addDomain() {
+  var input = document.getElementById('domainInput');
+  var val = input.value.trim();
+  if (!val) return;
+  var table = document.getElementById('domainTable');
+  var row = document.createElement('div');
+  row.className = 'list-table__row';
+  row.innerHTML = '<span class="list-table__cell list-table__cell--grow">' + val + '</span>' +
+    '<button class="btn-delete" onclick="removeRow(this)" title="Remover">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>' +
+    '</button>';
+  table.appendChild(row);
+  input.value = '';
+}
+
+function addAdmin() {
+  var input = document.getElementById('adminInput');
+  var val = input.value.trim();
+  if (!val) return;
+  var table = document.getElementById('adminTable');
+  var row = document.createElement('div');
+  row.className = 'list-table__row';
+  row.innerHTML = '<span class="list-table__cell list-table__cell--grow">' + val + '</span>' +
+    '<span class="list-table__cell list-table__cell--grow" style="color:#747474;"></span>' +
+    '<button class="btn-delete" onclick="removeRow(this)" title="Remover">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>' +
+    '</button>';
+  table.appendChild(row);
+  input.value = '';
+}
+
+function addUser() {
+  var input = document.getElementById('userInput');
+  var val = input.value.trim();
+  if (!val) return;
+  var table = document.getElementById('userTable');
+  var row = document.createElement('div');
+  row.className = 'list-table__row';
+  row.innerHTML = '<span class="list-table__cell list-table__cell--grow">' + val + '</span>' +
+    '<span class="list-table__cell list-table__cell--grow" style="color:#747474;"></span>' +
+    '<button class="btn-delete" onclick="removeRow(this)" title="Remover">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" fill="currentColor"/></svg>' +
+    '</button>';
+  table.appendChild(row);
+  input.value = '';
+}
 </script></body>
 </html>

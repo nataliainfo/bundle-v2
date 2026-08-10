@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Contratos - Passo 4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Open Sans', Arial, sans-serif; background: #f4f4f4; color: #323232; display: flex; min-height: 100vh; }
+    .nav-sidebar { width: 56px; background: #378EF0; display: flex; flex-direction: column; align-items: center; padding: 24px 8px 16px; flex-shrink: 0; min-height: 100vh; }
+    .nav-logo { width: 25px; height: 29px; margin-bottom: 30px; flex-shrink: 0; }
+    .nav-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-icons { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+    .nav-btn { background: none; border: none; cursor: pointer; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0.7; transition: opacity 0.15s; flex-shrink: 0; }
+    .nav-btn:hover { opacity: 1; }
+    .nav-btn--active { opacity: 1; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar { background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 64px; border-bottom: 1px solid #e0e0e0; box-shadow: 0 1px 3px rgba(0,0,0,0.12); flex-shrink: 0; }
+    .topbar-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 20px; color: #333; }
+    .topbar-breadcrumb a { color: #333; text-decoration: none; }
+    .topbar-user { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #555; }
+    .content-area { flex: 1; display: flex; gap: 10px; padding: 8px; align-items: flex-start; }
+    .steps-sidebar { width: 218px; min-width: 218px; background: white; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; min-height: 930px; }
+    .contract-info { display: flex; flex-direction: column; gap: 32px; }
+    .contract-meta { display: flex; flex-direction: column; gap: 8px; }
+    .contract-meta__label { font-size: 12px; color: #505050; line-height: 1.4; }
+    .contract-meta__id { font-size: 14px; font-weight: 600; color: #959595; }
+    .contract-meta__name { font-size: 16px; font-weight: 600; color: #505050; }
+    .badge-rascunho { display: inline-flex; align-self: flex-start; white-space: nowrap; background: #378EF0; color: white; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; }
+    .steps-list { display: flex; flex-direction: column; gap: 8px; }
+    .step-item { display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 4px; }
+    .step-item--active { background: #F5F9FE; }
+    .step-badge { display: flex; align-items: center; justify-content: center; height: 22px; padding: 2px 8px; border-radius: 14px; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+    .step-badge--done { background: #33AB84; width: 22px; height: 22px; padding: 0; border-radius: 50%; }
+    .step-badge--active { background: #378EF0; color: white; }
+    .step-badge--inactive { border: 1px solid #747474; color: #747474; }
+    .step-info { flex: 1; }
+    .step-header { display: flex; align-items: center; justify-content: space-between; }
+    .step-name { font-size: 12px; font-weight: 600; line-height: 18px; }
+    .step-name--done { color: #33AB84; }
+    .step-name--active { color: #378EF0; }
+    .step-name--inactive { color: #747474; }
+    .step-desc { font-size: 10px; color: #959595; line-height: 14px; }
+    .step-arrow { color: #378EF0; font-size: 14px; }
+    .form-area { flex: 1; background: white; border-radius: 6px; padding: 52px 192px; min-height: 930px; display: flex; flex-direction: column; gap: 32px; }
+    .section-header { display: flex; align-items: center; gap: 8px; }
+    .section-badge { width: 36px; height: 36px; background: #378EF0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color: white; flex-shrink: 0; }
+    .section-title { font-size: 20px; font-weight: 600; color: #378EF0; }
+    .section-subtitle { font-size: 12px; color: #959595; }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; }
+    .btn-clear { background: none; border: none; font-size: 12px; color: #EC5B62; cursor: pointer; font-family: 'Open Sans', sans-serif; padding: 0; }
+    .btn-clear:hover { text-decoration: underline; }
+    .form-footer__right { display: flex; gap: 8px; align-items: center; }
+    .btn-outline { display: flex; align-items: center; gap: 8px; border: 1px solid #378EF0; background: white; color: #378EF0; font-size: 14px; font-weight: 700; font-family: 'Open Sans', sans-serif; text-transform: uppercase; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+    .btn-outline:hover { background: #F5F9FE; }
+    .btn-filled { background: #378EF0; color: white; border: none; font-size: 14px; font-weight: 700; font-family: 'Open Sans', sans-serif; text-transform: uppercase; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+    .btn-filled:hover { background: #2576d9; }
+    .plano-box { display: flex; align-items: center; gap: 8px; background: #FAFAFA; border: none; border-radius: 6px; padding: 8px 12px; flex-shrink: 0; }
+    .plano-box__icon { width: 24px; height: 24px; background: #EEF4FF; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .plano-box__info { display: flex; flex-direction: column; gap: 1px; }
+    .plano-box__label { font-size: 11px; color: #BCBCBC; font-weight: 400; }
+    .plano-box__value { font-size: 13px; font-weight: 600; color: #747474; }
+
+    .feature-card { background: white; border-radius: 8px; border: 1px solid #EAEAEA; overflow: hidden; }
+    .feature-card__header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #EAEAEA; background: #FAFAFA; }
+    .feature-card__name { font-size: 13px; font-weight: 700; color: #323232; text-transform: uppercase; letter-spacing: 0.04em; }
+    .feature-card__body { display: flex; flex-direction: column; gap: 4px; padding: 8px; }
+    .feature-row { display: flex; align-items: center; padding: 8px; background: #FAFAFA; border-radius: 6px; gap: 10px; }
+    .feature-check { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; border: 2px solid #BCBCBC; border-radius: 4px; background: #fff; cursor: pointer; flex-shrink: 0; transition: border-color .15s, background .15s; }
+    .feature-check:checked { background: #378EF0; border-color: #378EF0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.5 3L13 5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 11px 11px; }
+    .feature-label { font-size: 14px; color: #323232; flex: 1; }
+    .subtoggle-group { display: flex; align-items: center; gap: 12px; margin-left: auto; background: #F4F4F4; border: 1px solid #EAEAEA; border-radius: 6px; padding: 4px 8px; }
+    .subtoggle-group--disabled { opacity: 0.45; pointer-events: none; }
+    .subtoggle-item { display: flex; align-items: center; gap: 6px; }
+    .subtoggle-label { font-size: 14px; font-weight: 400; color: #323232; white-space: nowrap; }
+    .sub-switch { position: relative; display: inline-block; width: 30px; height: 14px; flex-shrink: 0; }
+    .sub-switch input { opacity: 0; width: 0; height: 0; }
+    .sub-switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #BCBCBC; transition: .25s; border-radius: 14px; }
+    .sub-switch .slider:before { position: absolute; content: ""; height: 10px; width: 10px; left: 2px; bottom: 2px; background: white; transition: .25s; border-radius: 50%; }
+    .sub-switch input:checked + .slider { background: #378EF0; }
+    .sub-switch input:checked + .slider:before { transform: translateX(16px); }
+    .card-toggle-btn { background: none; border: none; font-size: 12px; font-weight: 600; color: #378EF0; cursor: pointer; font-family: 'Open Sans', sans-serif; }
+    .feature-card--collapsed .feature-card__body { display: none; }
+  </style>
+</head>
+<body>
+  <aside class="nav-sidebar">
+    <div class="nav-logo">
+      <img src="data:image/png;base64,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" alt="InfoPrice" />
+    </div>
+    <div class="nav-icons">
+      <button class="nav-btn" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9.99961 19V14H13.9996V19C13.9996 19.55 14.4496 20 14.9996 20H17.9996C18.5496 20 18.9996 19.55 18.9996 19V12H20.6996C21.1596 12 21.3796 11.43 21.0296 11.13L12.6696 3.6C12.2896 3.26 11.7096 3.26 11.3296 3.6L2.96961 11.13C2.62961 11.43 2.83961 12 3.29961 12H4.99961V19C4.99961 19.55 5.44961 20 5.99961 20H8.99961C9.54961 20 9.99961 19.55 9.99961 19Z" fill="white"/></svg></button>
+      <button class="nav-btn" title="Desempenho"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16.8505 6.85L18.2905 8.29L13.4105 13.17L10.1205 9.88C9.73047 9.49 9.10047 9.49 8.71047 9.88L2.71047 15.89C2.32047 16.28 2.32047 16.91 2.71047 17.3C3.10047 17.69 3.73047 17.69 4.12047 17.3L9.41047 12L12.7005 15.29C13.0905 15.68 13.7205 15.68 14.1105 15.29L19.7005 9.71L21.1405 11.15C21.4505 11.46 21.9905 11.24 21.9905 10.8V6.5C22.0005 6.22 21.7805 6 21.5005 6H17.2105C16.7605 6 16.5405 6.54 16.8505 6.85Z" fill="white"/></svg></button>
+      <button class="nav-btn nav-btn--active" title="Contratos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 11C14 11.55 13.55 12 13 12H4C3.45 12 3 11.55 3 11C3 10.45 3.45 10 4 10H13C13.55 10 14 10.45 14 11ZM3 7C3 7.55 3.45 8 4 8H13C13.55 8 14 7.55 14 7C14 6.45 13.55 6 13 6H4C3.45 6 3 6.45 3 7ZM10 15C10 14.45 9.55 14 9 14H4C3.45 14 3 14.45 3 15C3 15.55 3.45 16 4 16H9C9.55 16 10 15.55 10 15ZM18.01 12.87L18.72 12.16C19.11 11.77 19.74 11.77 20.13 12.16L20.84 12.87C21.23 13.26 21.23 13.89 20.84 14.28L20.13 14.99L18.01 12.87ZM17.3 13.58L12.14 18.74C12.05 18.83 12 18.95 12 19.09V20.5C12 20.78 12.22 21 12.5 21H13.91C14.04 21 14.17 20.95 14.26 20.85L19.42 15.69L17.3 13.58Z" fill="white"/></svg></button>
+      <button class="nav-btn" title="ISA Barcode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4.65332 18.1025H3V5H4.65332V18.1025ZM6.87402 18.1025H6.02246V5H6.87402V18.1025ZM8.95312 18.1025H8.10254V5H8.95312V18.1025ZM10.5361 18.1025H9.68457V5H10.5361V18.1025ZM12.1182 18.1025H11.2686V5H12.1182V18.1025ZM15.708 5V18.1025H13.8184V5H15.708ZM17.7881 18.1025H16.9375V5H17.7881V18.1025ZM19.3711 18.1025H18.5195V5H19.3711V18.1025ZM21 18.1025H20.0547V5H21V18.1025Z" fill="white"/></svg></button>
+      <button class="nav-btn" title="Config"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19.4997 12C19.4997 11.77 19.4897 11.55 19.4697 11.32L21.3297 9.91C21.7297 9.61 21.8397 9.05 21.5897 8.61L19.7197 5.38C19.4697 4.94 18.9297 4.76 18.4697 4.96L16.3197 5.87C15.9497 5.61 15.5597 5.38 15.1497 5.19L14.8597 2.88C14.7997 2.38 14.3697 2 13.8697 2H10.1397C9.62967 2 9.19967 2.38 9.13967 2.88L8.84967 5.19C8.43967 5.38 8.04967 5.61 7.67967 5.87L5.52967 4.96C5.06967 4.76 4.52967 4.94 4.27967 5.38L2.40967 8.62C2.15967 9.06 2.26967 9.61 2.66967 9.92L4.52967 11.33C4.50967 11.55 4.49967 11.77 4.49967 12C4.49967 12.23 4.50967 12.45 4.52967 12.68L2.66967 14.09C2.26967 14.39 2.15967 14.95 2.40967 15.39L4.27967 18.62C4.52967 19.06 5.06967 19.24 5.52967 19.04L7.67967 18.13C8.04967 18.39 8.43967 18.62 8.84967 18.81L9.13967 21.12C9.19967 21.62 9.62967 22 10.1297 22H13.8597C14.3597 22 14.7897 21.62 14.8497 21.12L15.1397 18.81C15.5497 18.62 15.9397 18.39 16.3097 18.13L18.4597 19.04C18.9197 19.24 19.4597 19.06 19.7097 18.62L21.5797 15.39C21.8297 14.95 21.7197 14.4 21.3197 14.09L19.4597 12.68C19.4897 12.45 19.4997 12.23 19.4997 12ZM12.0397 15.5C10.1097 15.5 8.53967 13.93 8.53967 12C8.53967 10.07 10.1097 8.5 12.0397 8.5C13.9697 8.5 15.5397 10.07 15.5397 12C15.5397 13.93 13.9697 15.5 12.0397 15.5Z" fill="white"/></svg></button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <nav class="topbar-breadcrumb">
+        <a href="#">Contratos</a>
+        <span class="sep"> &rsaquo;</span>
+        <span> Cadastro de contratos</span>
+      </nav>
+      <div class="topbar-user">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#555"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        natalia.magnus@infoprice.co
+      </div>
+    </header>
+    <div class="content-area">
+      <aside class="steps-sidebar">
+        <div class="contract-info">
+          <div class="contract-meta">
+            <p class="contract-meta__label">Ol&aacute;, voc&ecirc; est&aacute;<br>no contrato</p>
+            <div>
+              <p class="contract-meta__id">#961290</p>
+              <p class="contract-meta__name">Natural da Terra</p>
+            </div>
+            <span class="badge-rascunho">rascunho</span>
+          </div>
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-badge step-badge--done"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <div class="step-info">
+                <div class="step-header"><span class="step-name step-name--done">Cliente</span></div>
+                <p class="step-desc">Informa&ccedil;&otilde;es b&aacute;sicas</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge step-badge--done"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <div class="step-info">
+                <div class="step-header"><span class="step-name step-name--done">Plano</span></div>
+                <p class="step-desc">Selecione um plano</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge step-badge--done"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <div class="step-info">
+                <div class="step-header"><span class="step-name step-name--done">Servi&ccedil;os</span></div>
+                <p class="step-desc">Inclusos no plano</p>
+              </div>
+            </div>
+            <div class="step-item step-item--active">
+              <span class="step-badge step-badge--active">4</span>
+              <div class="step-info">
+                <div class="step-header"><span class="step-name step-name--active">Adicionais</span><span class="step-arrow">&rsaquo;</span></div>
+                <p class="step-desc">Servi&ccedil;os e produtos extras</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge step-badge--inactive">5</span>
+              <div class="step-info">
+                <div class="step-header"><span class="step-name step-name--inactive">Resumo e MRR</span></div>
+                <p class="step-desc">Revise o contrato</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <section class="form-area">
+        <div class="section-header" style="align-items:center">
+          <div class="section-badge">4</div>
+          <div style="flex:1">
+            <p class="section-title">Adicionais</p>
+            <p class="section-subtitle">Servi&ccedil;os e produtos extras a serem contratados al&eacute;m do plano base.</p>
+          </div>
+          <div class="plano-box" style="margin-top:2px;margin-left:24px">
+            <div class="plano-box__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="#378EF0">
+                <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4C2.89 6 2 6.89 2 8v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+              </svg>
+            </div>
+            <div class="plano-box__info">
+              <span class="plano-box__label">Plano</span>
+              <span class="plano-box__value">Essential</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="feature-card">
+          <div class="feature-card__header"><span class="feature-card__name">Adicionais</span><button class="card-toggle-btn" onclick="toggleCard(this)">Fechar</button></div>
+          <div class="feature-card__body">
+            <div class="feature-row">
+              <input type="checkbox" class="feature-check" />
+              <span class="feature-label">Pesquisa PDV</span>
+              <div class="subtoggle-group"><label class="sub-switch"><input type="checkbox" /><span class="slider"></span></label><span class="subtoggle-label">Comodato</span></div>
+              <div class="subtoggle-group"><label class="sub-switch"><input type="checkbox" /><span class="slider"></span></label><span class="subtoggle-label">API</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="form-footer">
+          <button class="btn-clear">Limpar campos</button>
+          <div class="form-footer__right">
+            <button class="btn-outline"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17 3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V7L17 3ZM12 19C10.34 19 9 17.66 9 16C9 14.34 10.34 13 12 13C13.66 13 15 14.34 15 16C15 17.66 13.66 19 12 19ZM15 9H5V5H15V9Z" fill="#378EF0"/></svg>SALVAR RASCUNHO</button>
+            <button class="btn-outline">PASSO ANTERIOR</button>
+            <button class="btn-filled">PR&Oacute;XIMO PASSO</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+<script>
+  function toggleCard(btn) {
+    var card = btn.closest('.feature-card');
+    var collapsed = card.classList.toggle('feature-card--collapsed');
+    btn.textContent = collapsed ? 'Abrir' : 'Fechar';
+  }
+</script>
+<script>
+(function() {
+  var PAGES = [
+    'Cadastro de Contratos - Passo 1.html',
+    'Cadastro de Contratos - Passo 2 - Industria.html',
+    'Cadastro de Contratos - Passo 3 - Industria - Essential.html',
+    'Cadastro de Contratos - Passo 4 - Industria - Adicionais.html',
+    'Cadastro de Contratos - Passo 5 - Industria - MRR.html'
+  ];
+  document.querySelectorAll('.step-item').forEach(function(item, idx) {
+    if (item.querySelector('.step-badge--done')) {
+      item.style.cursor = 'pointer';
+      (function(i){ item.addEventListener('click', function(){ window.location.href = PAGES[i]; }); })(idx);
+    }
+  });
+  var prevBtns = document.querySelectorAll('.btn-outline'); var prev = prevBtns[prevBtns.length - 1];
+  var next = document.querySelector('.btn-filled');
+  if (prev) prev.addEventListener('click', function(){ window.location.href = PAGES[2]; });
+  if (next) next.addEventListener('click', function(){ window.location.href = PAGES[4]; });
+})();
+</script>
+</body>
+</html>
